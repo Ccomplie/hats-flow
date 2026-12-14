@@ -34,7 +34,7 @@ pip install -r requirements.txt
 
 All eight benchmark datasets are publicly available. Dataset files are not bundled in this repository; please download the prepared dataset archive from the link below and extract it into `datasets/`:
 
-- **Dataset Download Link (Cloud Drive)**: `[TBD - Link to be added upon publication]`
+- **Dataset Download Link (Cloud Drive)**: [Datasets]<https://drive.google.com/drive/folders/1WwJPs3rvBQe4N4Z1q4i7iLznaL3ZXg-H?usp=sharing>
 
 Expected directory layout under `datasets/`:
 
