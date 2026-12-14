@@ -1,0 +1,61 @@
+name: pems04
+seed: 1
+device: cuda
+output_root: outputs
+
+data:
+  name: pems04
+  root_path: datasets/PEMS
+  data_path: PEMS04.npz
+  seq_len: 96
+  pred_len: 12
+  num_variates: 307
+  min_scale: 0.01
+  batch_size: 64
+  eval_batch_size: 32
+  num_workers: 2
+
+model:
+  d_model: 192
+  n_layers: 4
+  n_heads: 6
+  d_ff: 512
+  dropout: 0.05
+  patch_len: 12
+  hist_patch_len: 12
+
+source:
+  trend_kernel: 25
+  rank: 4
+  factor_hidden: 64
+  min_std: 0.05
+  max_std: 5.0
+
+flow:
+  nfe: 16
+  ab2_nfe: 8
+  path_sigma: 0.08
+
+training:
+  source_epochs: 30
+  flow_epochs: 120
+  source_learning_rate: 0.0005
+  learning_rate: 0.0006
+  weight_decay: 0.0001
+  min_lr_ratio: 0.05
+  grad_clip_norm: 1.0
+  ema_decay: 0.999
+  patience: 16
+  min_delta: 1.0e-06
+  flow_seed_offset: 20000
+
+evaluation:
+  num_samples: 100
+  sample_chunk_size: 25
+  qice_bins: 10
+  interval_levels:
+    - 0.8
+    - 0.95
+  variogram_power: 0.5
+  seed_offset: 100000
+  validation_seed_offset: 10000
